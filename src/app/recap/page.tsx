@@ -2,7 +2,8 @@
 import { useMemo, useRef, useState } from "react";
 import { AddressBar, EmptyHint, Memo, Sources, useLoad, type Src } from "@/components/Bits";
 import CardStage, { DEFAULT_LOOK, type Look, type StageApi } from "@/components/CardStage";
-import { CountUp, Reveal, Section, ScrollSpy, treemap, useInView, PALETTE, type Sec } from "@/components/Story";
+import { CountUp, Reveal, Section, ScrollSpy, useInView, PALETTE, type Sec } from "@/components/Story";
+import Treemap from "@/components/Treemap";
 import { Skeleton, useToast } from "@/components/fx/Fx";
 import Ticker from "@/components/Ticker";
 import Page from "@/components/Page";
@@ -195,21 +196,6 @@ function HBars({ rows }: { rows: [string, number, string][] }) {
   return (
     <div className="hbars" ref={ref}>
       {rows.map(([k, v, c], i) => <div key={k} className="hb"><span>{k}</span><div><i style={{ width: seen ? `${Math.max(2, (v / mx) * 100)}%` : 0, background: c, transitionDelay: `${i * 150}ms` }} /></div><b>{usd(v)}</b></div>)}
-    </div>
-  );
-}
-
-function Treemap({ hs, total }: { hs: H[]; total: number }) {
-  const top = hs.slice(0, 9), rest = hs.slice(9), restV = rest.reduce((s, h) => s + h.value, 0);
-  const tiles = [...top.map((h) => ({ s: h.symbol, v: h.value })), ...(restV > 0 ? [{ s: `${rest.length} more`, v: restV }] : [])].filter((t) => t.v > 0);
-  const rects = useMemo(() => treemap(tiles.map((t) => t.v)), [hs]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [ref, seen] = useInView<HTMLDivElement>();
-  return (
-    <div className={`tm ${seen ? "in" : ""}`} ref={ref}>
-      {tiles.map((t, i) => { const r = rects[i]; return (
-        <div key={i} className="tm-t" style={{ left: `${r.x}%`, top: `${(r.y / 52) * 100}%`, width: `${r.w}%`, height: `${(r.h / 52) * 100}%`, transitionDelay: `${i * 80}ms`, ["--c" as string]: PALETTE[i % 10] }}>
-          <div><b>{t.s}</b>{r.w > 12 && r.h > 12 && <><strong>{((t.v / total) * 100).toFixed(0)}%</strong><span>{usd(t.v)}</span></>}</div>
-        </div>); })}
     </div>
   );
 }
