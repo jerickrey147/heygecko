@@ -157,12 +157,14 @@
 .wallet-note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:200;width:max-content;max-width:min(440px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 44px 14px 18px;border-radius:18px;background:#0b1f17;border:1.5px solid var(--lime);box-shadow:0 12px 40px rgba(0,0,0,.5);line-height:1.5}
 .wallet-x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem;padding:4px}
 
-/* holdings treemap: tiles may never grow past their share, and labels hide when a tile is too small for them */
-.tm .tm-t{min-width:0;min-height:0;overflow:hidden}
-.tm .tm-t>div{container-type:size;padding:8px}
-.tm .tm-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@container (max-width:80px) or (max-height:80px){.tm .tm-t strong,.tm .tm-t span{display:none}}
-@container (max-width:44px){.tm .tm-t b{font-size:.65rem}}
-.tm-small{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tm-small li{border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 18%,#0b1511);border-radius:99px;padding:6px 12px;font-size:.82rem}
-.tm-small li span{color:#a9bdb0;margin-left:4px}
+/* holdings treemap */
+.tm .tm-t{min-width:0;min-height:0;overflow:hidden;padding:2px}
+.tm .tm-t>div{container-type:size;padding:10px;border-radius:10px;gap:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#0b1511),color-mix(in srgb,var(--c) 18%,#0b1511));border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.tm .tm-t b{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;text-transform:uppercase}
+.tm .tm-t b em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.tm .tm-t b i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--c);color:#06120e;font-style:normal;font-size:.65rem}
+.tm .tm-t b i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1511}
+.tm .tm-t.more b{text-transform:none;font-weight:500;color:#8b9a92}.tm .tm-t.more strong{color:#8b9a92}
+@container (max-width:92px){.tm .tm-t strong{font-size:1.05rem}.tm .tm-t b i{display:none}}
+@container (max-width:58px){.tm .tm-t strong{font-size:.8rem}.tm .tm-t b{font-size:.68rem}.tm .tm-t span{display:none}}
+@container (max-height:78px){.tm .tm-t span{display:none}.tm .tm-t strong{font-size:.95rem}}

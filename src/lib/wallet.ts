@@ -24,7 +24,17 @@ export async function walletReport(address: string) {
     change24h: num(x.h24_price_change_percentage), liquidity: num(x.total_reserve_in_usd),
   }));
   const total = num(b?.total_value_usd) ?? holdings.reduce((s, h) => s + h.value, 0);
-  const priced = holdings.filter((h) => h.value > 0);
+  const priced: ((typeof holdings)[number] & { image?: string })[] = holdings.filter((h) => h.value > 0);
+  // Logos for the biggest holdings. The balances call has no image, so look them up by CoinGecko coin id.
+  const ids = ((b?.balances ?? []) as A[]).filter((x) => x.coingecko_coin_id && num(x.value_usd)).slice(0, 10);
+  if (ids.length) {
+    try {
+      const coins = await cg<A[]>("Token logos", "/coins/markets", { vs_currency: "usd", ids: ids.map((x) => x.coingecko_coin_id).join(",") }, trace, 3_600_000);
+      const byId = new Map(coins.map((c) => [c.id as string, c.image as string]));
+      const byToken = new Map(ids.map((x) => [x.address as string, byId.get(x.coingecko_coin_id)]));
+      for (const h of priced) h.image = byToken.get(h.address);
+    } catch {} // logos are decoration: the tiles fall back to initials
+  }
   const share = (h: { value: number }) => (total > 0 ? (h.value / total) * 100 : 0);
   const stableValue = priced.filter((h) => STABLES.has(h.symbol.toUpperCase())).reduce((s, h) => s + h.value, 0);
   const sol = holdings.find((h) => h.symbol.toUpperCase() === "SOL");
@@ -46,7 +56,7 @@ export async function walletReport(address: string) {
     address, totalUsd: total, holdingsCount: num(b?.total_holdings) ?? holdings.length,
     solUsd: sol?.value ?? 0, solPct: sol ? share(sol) : 0,
     stablePct: total > 0 ? (stableValue / total) * 100 : 0,
-    top: priced.slice(0, 8).map((h) => ({ ...h, pct: share(h) })),
+    top: priced.slice(0, 8).map(({ image: _logo, ...h }) => ({ ...h, pct: share(h) })), // logo URLs stay out of the facts
     topPct: priced[0] ? share(priced[0]) : 0, topSymbol: priced[0]?.symbol ?? null,
     top3Pct: priced.slice(0, 3).reduce((s, h) => s + share(h), 0),
     dayMoveUsd: dayMove, dayMovePct: total > 0 ? (dayMove / (total - dayMove)) * 100 : 0,

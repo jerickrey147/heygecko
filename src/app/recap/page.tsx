@@ -12,7 +12,7 @@ import { pickTrader } from "@/lib/card3d/traderType";
 import { fmt$ } from "@/lib/card3d/fmt";
 import { pct, short, usd } from "@/lib/util";
 
-type H = { symbol: string; value: number; amount: number | null; change24h: number | null; liquidity: number | null };
+type H = { image?: string; symbol: string; value: number; amount: number | null; change24h: number | null; liquidity: number | null };
 type F = {
   address: string; totalUsd: number; holdingsCount: number; dayMoveUsd: number; dayMovePct: number; realizedUsd: number | null; unrealizedUsd: number | null;
   winRatePct: number | null; tokensTraded: number; stablePct: number; topSymbol: string | null; topPct: number; top3Pct: number; dustCount: number;

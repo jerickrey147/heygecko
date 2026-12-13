@@ -37,6 +37,7 @@ Base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`.
 | Endpoint | Used for |
 | --- | --- |
 | `/onchain/wallets/{addr}/balances`, `/pnl` | Holdings, values, 24h change, PnL |
+| `/coins/markets` | Token logos in the holdings chart |
 | `/onchain/networks/solana/tokens/{addr}`, `/info`, `/top_holders`, `/pools` | Market data, security, holders, pools |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/day`, `/trades` | Candles and recent trades |
 | `/onchain/networks/solana/trending_pools`, `/new_pools` | Today's Update |
