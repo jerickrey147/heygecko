@@ -7,7 +7,7 @@ import { TrophyHero, TrophyShelf } from "@/components/Trophies";
 import type { Trophy } from "@/lib/trophies";
 import { short, usd } from "@/lib/util";
 
-type R = { facts: { address: string; totalUsd: number; topSymbol: string; topPct: number; stablePct: number; dustCount: number }; trophies: Trophy[]; write: { text: string; by: string; unverified: string[] }; sources: Src[] };
+type R = { facts: { address: string; totalUsd: number; topSymbol: string; topPct: number; stablePct: number; dustCount: number }; trophies: Trophy[]; write: { text: string; by: string }; sources: Src[] };
 
 export default function Roast() {
   const { data, busy, err, run } = useLoad<R>();

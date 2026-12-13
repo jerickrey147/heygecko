@@ -19,7 +19,7 @@ type F = {
   illiquid: { symbol: string; liquidity: number | null }[];
   solPct: number; pricedCount: number; posPnlUsd: number; worstBoughtUsd: number;
 };
-type R = { facts: F; holdings: H[]; write: { text: string; by: string; unverified: string[] }; sources: Src[] };
+type R = { facts: F; holdings: H[]; write: { text: string; by: string }; sources: Src[] };
 
 const SECS: Sec[] = [["value", "Value"], ["pnl", "Profit & loss"], ["holdings", "Holdings"], ["trades", "Trades"], ["mix", "Allocation"], ["risk", "Risk"], ["card", "Your card"]].map(([id, label]) => ({ id, label }));
 

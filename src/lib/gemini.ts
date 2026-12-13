@@ -24,18 +24,3 @@ export async function gemini(system: string, prompt: string, temperature = 0.4):
     return t || null;
   } catch { return null; }
 }
-
-/** Flags any number in the model's text that is not present in the facts it was given. */
-export function ungrounded(text: string, facts: unknown): string[] {
-  const blob = JSON.stringify(facts);
-  const nums = text.match(/\d[\d,]*\.?\d*/g) ?? [];
-  const bad = new Set<string>();
-  for (const n of nums) {
-    const clean = n.replace(/,/g, "");
-    if (clean.length < 3 || /^S\d+$/.test(n)) continue;
-    const f = parseFloat(clean);
-    const ok = blob.includes(clean) || blob.includes(String(Math.round(f))) || blob.includes(f.toFixed(1)) || blob.includes(f.toFixed(2));
-    if (!ok) bad.add(n);
-  }
-  return [...bad].slice(0, 6);
-}

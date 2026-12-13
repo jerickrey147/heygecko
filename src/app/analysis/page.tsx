@@ -9,7 +9,7 @@ import Page from "@/components/Page";
 import type { TokenReport } from "@/lib/token";
 import { pct, short, usd } from "@/lib/util";
 
-type R = TokenReport & { memo: { text: string; by: string; unverified: string[] }; resolvedVia: string; sources: Src[] };
+type R = TokenReport & { memo: { text: string; by: string }; resolvedVia: string; sources: Src[] };
 const tone = (n: number | null) => (n == null ? undefined : n >= 0 ? ("up" as const) : ("down" as const));
 const ICON = { high: "🔴", med: "🟠", low: "🟡", good: "🟢" } as const;
 

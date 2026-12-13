@@ -26,7 +26,7 @@ HeyGecko is for Solana holders who want a clear answer about a wallet or token w
 ## Grounding
 
 - Gemini (`GEMINI_MODEL=gemini-3.5-flash-lite`) only receives typed facts and is told to use nothing else.
-- A verifier flags any number in the text that is not in the facts ("unverified figures").
+- A verifier checks every number in the model’s text against the facts. If one can’t be matched, that text is discarded and the rules engine writes the summary instead.
 - Without a Gemini key, or if Gemini fails, a deterministic rules engine writes from the same data.
 - Each report lists every API call used (the "Sources" panel).
 
@@ -69,7 +69,8 @@ src/lib/cg.ts        CoinGecko client (cache, budget, source trace)
 src/lib/token.ts     token report + risk engine
 src/lib/wallet.ts    wallet recap engine
 src/lib/update.ts    market snapshot
-src/lib/gemini.ts    Gemini client + number verifier
+src/lib/gemini.ts    Gemini client
+src/lib/ground.ts    number verifier
 src/lib/writers.ts   memo / roast / recap / news writers (+ rules fallback)
 src/app/api/*        wallet, token, update, health
 src/lib/card3d/      Three.js card engine, shaders and card art

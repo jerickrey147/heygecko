@@ -16,13 +16,13 @@ const TOOLS = [
 
 export default function Header() {
   const path = usePathname();
-  const { address, connect, disconnect } = useWallet();
+  const { wallet, connect, disconnect } = useWallet();
   const toast = useToast();
   const prev = useRef<string | null>(null);
   useEffect(() => {
-    if (prev.current !== null && prev.current !== address) address ? toast("success", `Wallet ${short(address)} ready`) : toast("info", "Wallet disconnected");
-    prev.current = address;
-  }, [address]); // eslint-disable-line
+    if (prev.current !== null && prev.current !== wallet) wallet ? toast("success", `Wallet ${short(wallet)} ready`) : toast("info", "Wallet disconnected");
+    prev.current = wallet;
+  }, [wallet]); // eslint-disable-line
   return (
     <header className="hdr">
       <Link href="/"><img src="/brand/logo.webp" alt="HeyGecko" className="logo" /></Link>
@@ -30,9 +30,9 @@ export default function Header() {
         <Link href="/" className={path === "/" ? "on" : ""}>Home</Link>
         <MorphMenu label="Tools" items={TOOLS} path={path} />
       </nav>
-      <button className="btn ghost" onClick={address ? disconnect : connect} title={address ? "Disconnect" : "Read-only connect"}>
-        <IconSwap on={!!address} a={<Wallet size={18} />} b={<Check size={18} strokeWidth={3} />} />
-        <Swap text={address ? short(address) : "Connect Wallet"} />
+      <button className="btn ghost" onClick={wallet ? disconnect : connect} title={wallet ? "Disconnect" : "Read-only connect"}>
+        <IconSwap on={!!wallet} a={<Wallet size={18} />} b={<Check size={18} strokeWidth={3} />} />
+        <Swap text={wallet ? short(wallet) : "Connect Wallet"} />
       </button>
     </header>
   );

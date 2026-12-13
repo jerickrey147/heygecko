@@ -10,7 +10,7 @@ import { pct, usd } from "@/lib/util";
 type Pool = { name: string; token: string; liquidity: number | null; change24: number | null };
 type R = {
   facts: { sol: { usd: number | null; change24h: number | null; vol24: number | null; mcap: number | null }; trending: Pool[]; newPools: Pool[]; insights: { title: string; text: string }[] };
-  write: { text: string; by: string; unverified: string[] }; sources: Src[];
+  write: { text: string; by: string }; sources: Src[];
 };
 const tone = (n: number | null) => (n == null ? undefined : n >= 0 ? ("up" as const) : ("down" as const));
 

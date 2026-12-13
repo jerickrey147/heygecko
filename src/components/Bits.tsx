@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Sparkles, TriangleAlert } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { CGMark } from "./Brand";
 import { Checkbox, ClearInput, Pop, Swap, useToast } from "./fx/Fx";
 import { useWallet } from "./WalletProvider";
@@ -20,18 +20,18 @@ export function Sources({ items }: { items: Src[] }) {
   );
 }
 
-export function Memo({ w }: { w: { text: string; by: string; unverified: string[] } }) {
-  const html = w.text.split("\n").map((l, i) => <p key={i} dangerouslySetInnerHTML={{ __html: l.replace(/[&<]/g, (c) => (c === "&" ? "&amp;" : "&lt;")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(S\d+)\]/g, '<sup class="cite">$1</sup>') }} />);
+export function Memo({ w }: { w: { text: string; by: string } }) {
+  const html = w.text.split("\n").map((l, i) => <p key={i} dangerouslySetInnerHTML={{ __html: l.replace(/^\s*\* /, "• ").replace(/[&<]/g, (c) => (c === "&" ? "&amp;" : "&lt;")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(S\d+)\]/g, '<sup class="cite">$1</sup>') }} />);
   return (
     <div className="memo">
       {html}
-      <small>{w.by === "gemini" ? <><Sparkles size={13} style={{ verticalAlign: -2, marginRight: 4 }} />Written by Gemini from the data above</> : "Written by the built-in rules engine"}{w.unverified.length > 0 && <span className="warn"> · <TriangleAlert size={13} style={{ verticalAlign: -2 }} /> unverified figures: {w.unverified.join(", ")}</span>}</small>
+      <small>{w.by === "gemini" ? <><Sparkles size={13} style={{ verticalAlign: -2, marginRight: 4 }} />Written by Gemini from the data above</> : "Written by the built-in rules engine"}</small>
     </div>
   );
 }
 
 export function AddressBar({ onGo, busy, cta }: { onGo: (a: string) => void; busy: boolean; cta: string }) {
-  const { address, setAddress, connect, error } = useWallet();
+  const { address, wallet, setAddress, connect } = useWallet();
   const toast = useToast();
   const [val, setVal] = useState<string | null>(null);
   const [local, setLocal] = useState("");
@@ -39,7 +39,7 @@ export function AddressBar({ onGo, busy, cta }: { onGo: (a: string) => void; bus
   const [remember, setRemember] = useState(true);
   const cur = val ?? address;
   useEffect(() => { try { setRemember(localStorage.getItem("hg:remember") !== "0"); } catch {} }, []);
-  useEffect(() => { if (error) toast("error", error); }, [error]); // eslint-disable-line
+  useEffect(() => { if (wallet) setVal(null); }, [wallet]); // a fresh connection fills the box
   const go = (a: string) => {
     const t = a.trim();
     if (!isAddress(t)) { const m = "Enter a valid Solana wallet address."; setLocal(m); toast("error", m); setShake(true); setTimeout(() => setShake(false), 520); return; }
@@ -51,7 +51,8 @@ export function AddressBar({ onGo, busy, cta }: { onGo: (a: string) => void; bus
     <div className={`card bar ${shake ? "shake" : ""}`}>
       <ClearInput value={cur} onChange={setVal} onClear={() => setVal("")} placeholder="Paste a Solana wallet address" spellCheck={false} onKeyDown={(e) => e.key === "Enter" && go(cur)} />
       <button className="btn" disabled={busy} onClick={() => go(cur)}><Swap text={busy ? "Sniffing…" : cta} /></button>
-      <button className="btn ghost" onClick={connect}>Connect</button>
+      {!wallet ? <button className="btn ghost" onClick={connect}>Connect</button>
+        : cur !== wallet && <button className="btn ghost" onClick={() => { setVal(null); setAddress(wallet); }}>My wallet</button>}
       <button className="btn ghost" onClick={() => { setVal(SAMPLE_WALLET); go(SAMPLE_WALLET); }}>Try {short(SAMPLE_WALLET)}</button>
       <div style={{ flexBasis: "100%" }}><Checkbox checked={remember} label="Remember this wallet on this device" onChange={(v) => { setRemember(v); try { localStorage.setItem("hg:remember", v ? "1" : "0"); if (!v) localStorage.removeItem("hg:addr"); } catch {} toast("info", v ? "Wallet will be remembered" : "Wallet won’t be saved"); }} /></div>
       {local && <p className="err">{local}</p>}
