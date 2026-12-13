@@ -50,7 +50,10 @@ Calls are cached, de-duplicated, retried on 429 and capped by `CG_MAX_CALLS_PER_
 
 ## How Solana is used
 
-Everything runs on network id `solana`: SPL token and wallet data, Solana-specific safety checks (mint and freeze authority), holder analysis, Solscan deep links, and read-only wallet connect (Phantom, Solflare, Backpack). HeyGecko reads the public address and never asks for a signature.
+- **On-chain data:** everything runs on network id `solana`: SPL token and wallet data, mint and freeze authority checks, holder analysis and Solscan links.
+- **Wallet connect:** Phantom, Solflare or Backpack. Connecting only reads the public address.
+- **Record on Solana:** a finished token check can be written on-chain as a memo signed by the user (`HeyGecko check | <mint> | risk N/100 | <date>`). It moves no tokens.
+- **Solana Action and Blink:** `GET/POST /api/actions/check?mint=<address>`, with `/actions.json` mapping `/analysis` links to it. Test a deployed link at `https://dial.to/?action=solana-action:<site>/api/actions/check?mint=<address>` (URL-encoded). Unfurling directly on X needs the Action to be registered with Dialect.
 
 ## Run it
 

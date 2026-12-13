@@ -6,6 +6,7 @@ import { Skeleton, Swap } from "@/components/fx/Fx";
 import { Candles, EmptyHint, Line, Memo, Sources, Stat, useLoad, type Src } from "@/components/Bits";
 import { CGMark } from "@/components/Brand";
 import Page from "@/components/Page";
+import SolanaActions from "@/components/SolanaActions";
 import type { TokenReport } from "@/lib/token";
 import { pct, short, usd } from "@/lib/util";
 
@@ -37,6 +38,8 @@ function Inner() {
           <div><h2>{f.name} <small>{f.symbol}</small></h2><code>{f.address}</code> <a href={`https://solscan.io/token/${f.address}`} target="_blank" rel="noreferrer">Solscan ↗</a></div>
           <div className={`score ${data.score > 55 ? "bad" : data.score > 25 ? "mid" : "ok"}`}><b>{data.score}</b><span>risk / 100</span></div>
         </div>
+        <p className="muted">Higher risk score means more warning signs. <Link href="/#faq">What do these terms mean?</Link></p>
+        <SolanaActions mint={f.address} symbol={f.symbol} score={data.score} />
         <div className="stats">
           <Stat k="Price" v={usd(f.priceUsd)} />
           <Stat k="24h" v={pct(f.change24h)} tone={tone(f.change24h)} />

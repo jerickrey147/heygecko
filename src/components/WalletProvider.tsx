@@ -6,13 +6,14 @@ type Prov = {
   connect: (o?: { onlyIfTrusted?: boolean }) => Promise<{ publicKey?: Key } | boolean | void>;
   publicKey?: Key;
   disconnect?: () => Promise<void>;
+  signAndSendTransaction?: (tx: unknown) => Promise<{ signature?: string } | string>;
   on?: (event: "accountChanged", fn: (k: Key) => void) => void;
   off?: (event: "accountChanged", fn: (k: Key) => void) => void;
 };
 type Found = { name: string; p: Prov };
 /** `address` is whatever was last looked up (it can be pasted). `wallet` is only set by a real wallet connection. */
-type Ctx = { address: string; wallet: string; setAddress: (a: string) => void; connect: () => void; disconnect: () => void };
-const C = createContext<Ctx>({ address: "", wallet: "", setAddress: () => {}, connect: () => {}, disconnect: () => {} });
+type Ctx = { address: string; wallet: string; setAddress: (a: string) => void; connect: () => void; disconnect: () => void; signAndSend: (base64: string) => Promise<string> };
+const C = createContext<Ctx>({ address: "", wallet: "", setAddress: () => {}, connect: () => {}, disconnect: () => {}, signAndSend: async () => "" });
 export const useWallet = () => useContext(C);
 
 function installed(): Found[] {
@@ -24,7 +25,7 @@ const keyOf = (r: unknown, p: Prov) => ((r as { publicKey?: Key } | null)?.publi
 const read = (k: string) => { try { return localStorage.getItem(k) ?? ""; } catch { return ""; } };
 const save = (k: string, v: string) => { try { if (v && read("hg:remember") !== "0") localStorage.setItem(k, v); else localStorage.removeItem(k); } catch {} };
 
-/** Read-only Solana wallet connect: we only ever read the public address, never request a signature. */
+/** Solana wallet connect. Connecting reads the public address only; a signature is requested just for "Record on Solana". */
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [address, setAddr] = useState("");
   const [wallet, setKey] = useState("");
@@ -101,8 +102,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setActive(null); setKey(""); setAddress(""); setNote(""); save("hg:wallet", "");
   }, [active, setAddress]);
 
+  /** Ask the connected wallet to sign and send a server-built transaction. Returns the signature. */
+  const signAndSend = useCallback(async (base64: string) => {
+    if (!active?.p.signAndSendTransaction) throw new Error("This wallet cannot send transactions here.");
+    const { Transaction } = await import("@solana/web3.js"); // loaded only when needed
+    const res = await active.p.signAndSendTransaction(Transaction.from(Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))));
+    const sig = typeof res === "string" ? res : res.signature;
+    if (!sig) throw new Error("The wallet did not return a signature.");
+    return sig;
+  }, [active]);
+
   return (
-    <C.Provider value={{ address, wallet, setAddress, connect, disconnect }}>
+    <C.Provider value={{ address, wallet, setAddress, connect, disconnect, signAndSend }}>
       {children}
       {(note || choices.length > 0) && (
         <div className="wallet-note" role="status">

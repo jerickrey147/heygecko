@@ -168,3 +168,7 @@
 @container (max-width:92px){.tm .tm-t strong{font-size:1.05rem}.tm .tm-t b i{display:none}}
 @container (max-width:58px){.tm .tm-t strong{font-size:.8rem}.tm .tm-t b{font-size:.68rem}.tm .tm-t span{display:none}}
 @container (max-height:78px){.tm .tm-t span{display:none}.tm .tm-t strong{font-size:.95rem}}
+
+/* solana actions on the token check */
+.sol-actions{display:flex;flex-wrap:wrap;gap:10px}.sol-actions a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.faq{scroll-margin-top:90px}
