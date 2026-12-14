@@ -70,16 +70,14 @@ export function drawBack(d: CardData, light: boolean) {
   const hr = (Y: number) => { x.fillStyle = ln; x.fillRect(90, Y, 1420, 2); };
   x.fillStyle = fg; x.font = `700 50px ${DISP}`; x.fillText("Wallet Recap", 90, 135);
   x.textAlign = "right"; x.fillStyle = mu; x.font = `500 24px ${MONO}`; x.fillText(short(d.address), 1510, 112); x.fillText(d.period, 1510, 148); x.textAlign = "left";
-  // "CoinGecko Analyst Certified" seal, centred in the header between the title and the address
-  { const X = 470, Y = 64, W = 650, H = 88, R = 44, cy = Y + H / 2;
+  // "Built on CoinGecko API" credit, centred in the header. Worded and drawn so it cannot read as an endorsement.
+  { const X = 515, Y = 64, W = 560, H = 88, R = 44, cy = Y + H / 2;
     x.fillStyle = light ? "rgba(140,195,81,.16)" : "rgba(255,232,102,.07)"; x.beginPath(); x.roundRect(X, Y, W, H, R); x.fill();
     const sg = x.createLinearGradient(X, 0, X + W, 0); sg.addColorStop(0, "#FFE866"); sg.addColorStop(1, "#8CC351");
     x.strokeStyle = sg; x.lineWidth = 3; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke();
     if (cgImg) x.drawImage(cgImg, X + 14, cy - 33, 66, 66); else { x.fillStyle = "#FFE866"; x.beginPath(); x.arc(X + 47, cy, 33, 0, 7); x.fill(); }
-    x.fillStyle = light ? "#2f5d0a" : "#FFE866"; x.letterSpacing = "1px"; fit("COINGECKO ANALYST CERTIFIED", 470, 30, 700, DISP); x.fillText("COINGECKO ANALYST CERTIFIED", X + 96, cy - 3); x.letterSpacing = "0px";
-    x.fillStyle = mu; fit("Every figure verified with CoinGecko data", 470, 19, 500, MONO); x.fillText("Every figure verified with CoinGecko data", X + 96, cy + 27);
-    x.fillStyle = "#8CC351"; x.beginPath(); x.arc(X + W - 46, cy, 25, 0, 7); x.fill();
-    x.strokeStyle = "#06210f"; x.lineWidth = 6; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(X + W - 57, cy + 1); x.lineTo(X + W - 49, cy + 10); x.lineTo(X + W - 34, cy - 8); x.stroke(); x.lineCap = "butt"; x.lineJoin = "miter"; }
+    x.fillStyle = light ? "#2f5d0a" : "#FFE866"; x.letterSpacing = "1px"; fit("BUILT ON COINGECKO API", 470, 30, 700, DISP); x.fillText("BUILT ON COINGECKO API", X + 96, cy - 3); x.letterSpacing = "0px";
+    x.fillStyle = mu; fit("Wallet data from CoinGecko", 470, 19, 500, MONO); x.fillText("Wallet data from CoinGecko", X + 96, cy + 27); }
   hr(172);
   ([["TOTAL VALUE", fmt$(d.totalValue), fg, "on Solana"], ["24H CHANGE", fmt$(d.change24h), col(d.change24h), d.change24hPct.toFixed(1) + "%"], ["REALIZED PNL", fmt$(d.realized, true), col(d.realized), "all time"], ["UNREALIZED PNL", fmt$(d.unrealized, true), col(d.unrealized), "current holdings"]] as const).forEach(([l, v, cl, sub], i) => {
     const X = 90 + i * 360, Y = 200; x.fillStyle = tl; x.beginPath(); x.roundRect(X, Y, 340, 140, 18); x.fill();
