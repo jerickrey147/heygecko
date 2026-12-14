@@ -4,7 +4,7 @@
 
 Built for the CoinGecko × Superteam **Long Tail** hackathon, **Consumer Apps** track.
 
-> Live demo: _add URL_ · Demo video (≤ 3 min): _add link_
+> Live demo: https://heygecko.vercel.app/ · Demo video (≤ 3 min): https://www.youtube.com/watch?v=a1CHZWBToIo
 
 HeyGecko is for Solana holders who want a clear answer about a wallet or token without reading a wall of dashboards: paste an address, or connect a wallet, and get it in plain language.
 
