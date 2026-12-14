@@ -9,7 +9,8 @@ export default function SolanaActions({ mint, symbol, score }: { mint: string; s
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState({ mint: "", tx: "" });
-  const blink = () => `https://dial.to/?action=${encodeURIComponent(`solana-action:${location.origin}/api/actions/check?mint=${mint}`)}`;
+  // Our own page, so a shared link never depends on a third-party Blink viewer being online.
+  const link = () => `${location.origin}/analysis?q=${mint}`;
 
   async function record() {
     if (!wallet) return connect(); // press again once connected
@@ -26,9 +27,9 @@ export default function SolanaActions({ mint, symbol, score }: { mint: string; s
   }
 
   async function copy() {
-    try { await navigator.clipboard.writeText(blink()); toast("success", "Blink link copied"); } catch { toast("error", "Could not copy the link"); }
+    try { await navigator.clipboard.writeText(link()); toast("success", "Link copied"); } catch { toast("error", "Could not copy the link"); }
   }
-  const share = () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I checked ${symbol.slice(0, 12)} with HeyGecko: risk ${score}/100 (higher = more warnings). Check it yourself:`)}&url=${encodeURIComponent(blink())}`, "_blank", "noopener");
+  const share = () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I checked ${symbol.slice(0, 12)} with HeyGecko: risk ${score}/100 (higher = more warnings). Check it yourself:`)}&url=${encodeURIComponent(link())}`, "_blank", "noopener");
 
   return (
     <div className="card">
@@ -36,8 +37,8 @@ export default function SolanaActions({ mint, symbol, score }: { mint: string; s
       <p className="muted">Record this check on Solana with your wallet. It writes a short memo, moves no tokens and costs only the network fee. A record is not a safety guarantee.</p>
       <div className="sol-actions">
         <button className="btn" disabled={busy} onClick={record}>{busy ? "Waiting for wallet…" : wallet ? "Record on Solana" : "Connect to record"}</button>
-        <button className="btn ghost" onClick={share}>Share Blink on X</button>
-        <button className="btn ghost" onClick={copy}>Copy Blink link</button>
+        <button className="btn ghost" onClick={share}>Share on X</button>
+        <button className="btn ghost" onClick={copy}>Copy check link</button>
         <a className="btn ghost" href={`https://solscan.io/token/${mint}`} target="_blank" rel="noreferrer">Token on Solscan ↗</a>
       </div>
       {done.tx && done.mint === mint && <p><a href={`https://solscan.io/tx/${done.tx}`} target="_blank" rel="noreferrer">See your record on Solscan ↗</a></p>}

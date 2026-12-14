@@ -75,8 +75,8 @@ export async function tokenReport(address: string) {
     athDrawdown: history.length ? ((history[history.length - 1][1] / Math.max(...history.map((p) => p[1]))) - 1) * 100 : null,
     gtScore: num(i.gt_score),
     gtVerified: !!i.gt_verified,
-    mintAuthority: (i.mint_authority ?? null) as string | null,
-    freezeAuthority: (i.freeze_authority ?? null) as string | null,
+    mintAuthority: authority(i.mint_authority),
+    freezeAuthority: authority(i.freeze_authority),
     honeypot: i.is_honeypot === true || i.is_honeypot === "yes",
     devHoldingPct: num(i.developer_holding_percentage),
     holderCount: num(i.holders?.count),
@@ -103,16 +103,27 @@ export async function tokenReport(address: string) {
 
 export type TokenReport = Awaited<ReturnType<typeof tokenReport>>;
 
+/** CoinGecko sends "no" for a revoked authority. Returns true (live), false (revoked) or null (not reported). */
+function authority(v: unknown): boolean | null {
+  if (v === false || v === "no") return false;
+  if (v == null || v === "" || v === "unknown") return null;
+  return true;
+}
+
 function riskFlags(f: any, trace: Trace, errors: Record<string, string>): Flag[] {
   const sid = (label: string) => trace.items.find((s) => s.label.startsWith(label))?.id;
   const out: Flag[] = [];
   const sec = sid("Token info");
   if (errors.info) out.push({ level: "med", title: "Security data unavailable", detail: "Token info could not be fetched, so mint and freeze authority are unverified." });
   else {
-    out.push(f.mintAuthority
+    out.push(f.mintAuthority == null
+      ? { level: "low", title: "Mint authority not reported", detail: "The data source does not say whether new supply could be created.", src: sec }
+      : f.mintAuthority
       ? { level: "high", title: "Mint authority is live", detail: "The mint authority can still create new supply and dilute holders.", src: sec }
       : { level: "good", title: "Mint authority revoked", detail: "No one can mint new supply.", src: sec });
-    out.push(f.freezeAuthority
+    out.push(f.freezeAuthority == null
+      ? { level: "low", title: "Freeze authority not reported", detail: "The data source does not say whether token accounts could be frozen.", src: sec }
+      : f.freezeAuthority
       ? { level: "high", title: "Freeze authority is live", detail: "A freeze authority can freeze token accounts, so holders may be unable to move funds.", src: sec }
       : { level: "good", title: "Freeze authority revoked", detail: "Token accounts cannot be frozen.", src: sec });
     if (f.honeypot) out.push({ level: "high", title: "Honeypot flagged", detail: "GeckoTerminal flags this token as a honeypot.", src: sec });

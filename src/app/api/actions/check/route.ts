@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, Content-Encoding, Accept-Encoding, X-Accept-Action-Version, X-Accept-Blockchain-Ids",
   "Access-Control-Expose-Headers": "X-Action-Version, X-Blockchain-Ids",
   "X-Action-Version": "2.4",
@@ -26,8 +26,9 @@ async function check(q: string): Promise<TokenReport | null> {
 }
 
 /** Plain-language result. Token names come from the chain, so they are trimmed before being shown in a wallet. */
+const state = (v: boolean | null) => (v == null ? "not reported" : v ? "LIVE" : "revoked");
 function summary({ facts: f, score }: TokenReport) {
-  return `Risk score ${score}/100 (higher means more warning signs). Mint authority: ${f.mintAuthority ? "LIVE" : "revoked"}. Freeze authority: ${f.freezeAuthority ? "LIVE" : "revoked"}.${f.honeypot ? " Flagged as a honeypot." : ""} Liquidity: ${usd(f.liquidityUsd)}. Data: CoinGecko API. Not financial advice.`;
+  return `Risk score ${score}/100 (higher means more warning signs). Mint authority: ${state(f.mintAuthority)}. Freeze authority: ${state(f.freezeAuthority)}.${f.honeypot ? " Flagged as a honeypot." : ""} Liquidity: ${usd(f.liquidityUsd)}. Data: CoinGecko API. Not financial advice.`;
 }
 
 export async function GET(req: Request) {

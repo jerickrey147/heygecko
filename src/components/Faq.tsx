@@ -1,5 +1,5 @@
 const FAQS = [
-  ["How does HeyGecko use Solana?", "It is built around Solana. You can connect a Phantom, Solflare or Backpack wallet, or paste a Solana address, to get a roast or recap of it. Token checks and the daily update use Solana on-chain data from CoinGecko and GeckoTerminal. You can also record a token check on Solana or share it as a Blink."],
+  ["How does HeyGecko use Solana?", "It is built around Solana. You can connect a Phantom, Solflare or Backpack wallet, or paste a Solana address, to get a roast or recap of it. Token checks and the daily update use Solana on-chain data from CoinGecko and GeckoTerminal. You can also record a token check on Solana."],
   ["Do I need a wallet to try it?", "No. Paste any public Solana address, or use the Try button for a sample wallet. Gecko Analysis and Today’s Update need no wallet at all."],
   ["Is connecting my wallet safe?", "Connecting only shares your public address. HeyGecko asks for a signature only if you press Record on Solana, which writes a memo, moves no tokens and costs the network fee. It never asks for your seed phrase, so don’t share it with anyone."],
   ["How do I switch to another wallet?", "Switch accounts inside your wallet extension and HeyGecko follows. If you have more than one wallet app installed, disconnect, press Connect and pick the one you want."],
@@ -9,7 +9,7 @@ const FAQS = [
   ["What does the 0 to 100 risk score mean?", "It counts warning signs, so higher is worse. Serious warnings add 22 points, medium ones 9 and minor ones 3, up to 100. On screen, 0 to 25 shows green, 26 to 55 orange and above 55 red. A low score is not a promise of safety."],
   ["What is GT Score?", "A 0 to 100 trust score from GeckoTerminal, based on a token’s pool, holder and contract signals. Here higher is better, the opposite of the risk score."],
   ["What is a honeypot?", "A token you can buy but may not be able to sell. HeyGecko warns you when GeckoTerminal flags one. No warning does not prove you can sell."],
-  ["What is “Record on Solana” and what is a Blink?", "Record on Solana writes a short memo of your token check to the blockchain, signed by you, so anyone can verify on Solscan when you checked it. A Blink is a link that lets someone run the same check and record it from a wallet-enabled page."],
+  ["What is “Record on Solana”?", "Record on Solana writes a short memo of your token check to the blockchain, signed by you, so anyone can verify on Solscan when you checked it. A shared check link lets someone else run the same check and record it too."],
   ["Is this financial advice?", "No. HeyGecko explains data to help you understand it. What you buy, sell or hold is your decision."],
 ];
 
